@@ -1,0 +1,21 @@
+restaurant_id,restaurant_name,cuisine,zone,lat,lon,avg_prep_min
+RST-001,Taquería El Pastorcito,Mexicana,Providencia,20.6951,-103.3812,12
+RST-002,Tortas Ahogadas Doña Chuy,Tapatía,Santa Tere,20.6852,-103.3701,10
+RST-003,Sushi Nami,Japonesa,Andares,20.7093,-103.4135,22
+RST-004,Pizzería Forno Rosso,Italiana,Chapalita,20.6694,-103.4008,20
+RST-005,Burger Lab GDL,Hamburguesas,Americana,20.6731,-103.3688,15
+RST-006,Verde Bowl,Saludable,Providencia,20.6917,-103.3851,12
+RST-007,Mariscos La Ola,Mariscos,Zapopan Centro,20.7224,-103.3897,18
+RST-008,Café Jacaranda,Cafetería,Americana,20.6709,-103.3721,8
+RST-009,Birriería Los Arcos,Birria,Tlaquepaque,20.6412,-103.3105,14
+RST-010,Taquería Don Beto,Mexicana,Centro,20.6779,-103.3461,11
+RST-011,Ramen Kaze,Japonesa,Chapalita,20.6668,-103.3972,25
+RST-012,Trattoria di Nonna,Italiana,Andares,20.7112,-103.4101,24
+RST-013,Smash House,Hamburguesas,Zapopan Centro,20.7198,-103.3925,14
+RST-014,Mariscos El Capitán,Mariscos,Tlaquepaque,20.6389,-103.3138,19
+RST-015,Tortas Ahogadas El Santuario,Tapatía,Centro,20.6782,-103.3490,9
+RST-016,Café Punto Norte,Cafetería,Zapopan Centro,20.7235,-103.3932,7
+RST-017,Pozolería La Tapatía,Mexicana,Santa Tere,20.6828,-103.3662,16
+RST-018,Green Garden,Saludable,Andares,20.7087,-103.4149,13
+RST-019,Pizzas La Esquina,Italiana,Tlaquepaque,20.6421,-103.3094,18
+RST-020,Birria El Chivo de Oro,Birria,Chapalita,20.6701,-103.3966,15
