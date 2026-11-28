@@ -1,0 +1,44 @@
+# PostgreSQL sink (+ Adminer web UI) for the food delivery streaming project.
+# Joins the same network as infra/spark-cluster and infra/kafka, so the consumer
+# reaches the database as postgres-delivery:5432.
+#
+# Start order:
+#   1. infra/spark-cluster  -> docker compose up -d   (creates the network)
+#   2. infra/kafka          -> docker compose up -d
+#   3. this folder          -> docker compose up -d   (needs .env, see .env.example)
+#
+# sql/schema.sql runs only the first time (empty volume). To recreate the database:
+#   docker compose down -v && docker compose up -d
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres-delivery
+    env_file: .env                     # POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+    ports:
+      - "5433:5432"                    # host port 5433 to avoid clashing with a local PostgreSQL
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - spark_cluster_default
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer-delivery
+    ports:
+      - "8080:8080"                    # http://localhost:8080 (server: postgres-delivery)
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres-delivery
+    depends_on:
+      - postgres
+    networks:
+      - spark_cluster_default
+
+volumes:
+  pg-data:
+
+networks:
+  spark_cluster_default:
+    name: spark-cluster_default
+    external: true
